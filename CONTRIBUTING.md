@@ -1,0 +1,3 @@
+# Contributing
+
+Contributions are welcome. Describe the language, model, input, observed failure, proposed correction and a valid counterexample. Distinguish mandatory grammar from style preferences. Use synthetic or authorized examples only; remove personal and confidential information. Preserve explicit activation and semantic safeguards. Keep benchmark answers separate from model context. Do not claim generalization without unseen tests. Changes to runtime instructions should be versioned and tested. By submitting contributions, ensure you have the right to contribute them under the repository license.
