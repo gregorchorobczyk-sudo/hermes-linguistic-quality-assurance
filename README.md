@@ -3,153 +3,91 @@
 ![Version](https://img.shields.io/badge/version-3.0.0-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 ![Status](https://img.shields.io/badge/status-experimental-orange)
-![Languages](https://img.shields.io/badge/languages-DE%20%7C%20EN%20%7C%20PL-blue)
-![Hermes](https://img.shields.io/badge/agent-Hermes-purple)
-![Qwen4](https://img.shields.io/badge/tested%20with-Qwen4--35B--A3B-blue)
 
-## Overview
+A multilingual linguistic quality assurance skill for Hermes Agent.
+Supports German, English and Polish through structured validation
+procedures, language-specific rules and regression checks.
 
-A structured, multilingual linguistic quality assurance skill
-for Hermes Agent, designed to improve the grammatical accuracy,
-idiomatic expression, terminology and stylistic quality of
-LLM-generated content.
+## Why I built this
 
-Instead of introducing an additional language model for
-linguistic correction, this project explores how procedural
-memory, structured reference knowledge and systematic validation
-can improve the utilization of an existing model's capabilities.
+While working with a locally hosted Qwen4-35B-A3B model through
+Hermes Agent, I noticed that certain linguistic errors persisted
+even after multiple self-correction attempts.
 
-> Model capability does not necessarily equal capability utilization.
+My initial plan was to use Gemma 4 as a dedicated language editor
+alongside Qwen4. Before adding another model, however, I wanted
+to find out whether a structured validation procedure could
+improve the results of the existing model.
 
-The skill was initially evaluated with a locally hosted
-Qwen4-35B-A3B model.
+I developed this skill to test that approach.
 
-## Motivation
+The initial results were encouraging enough to share the skill
+with the Hermes community.
 
-Local AI systems frequently operate under hardware constraints.
+## What the skill does
 
-A common approach to improving linguistic quality is to introduce
-a second, specialized language model responsible for grammar
-and stylistic correction.
+The skill provides Hermes with:
 
-This project investigates an alternative:
+- Language-specific grammar and style references
+- Technical terminology in German, English and Polish
+- Context-sensitive rules and counterexamples
+- A structured linguistic validation workflow
+- Semantic preservation checks
+- Regression checks for previously observed errors
+- Correction and validation reports
 
-**Can structured procedural knowledge reduce the need for
-additional model specialization?**
+It is intended as a separate quality assurance stage after
+content creation, not as part of every ordinary writing task.
 
-The initial experiment demonstrated that several persistent
-linguistic errors could be resolved through a dedicated Hermes
-skill, without introducing a second language model.
+The skill is designed for explicit user invocation only.
 
-## Key Features
+## How it works
 
-- Multilingual linguistic validation
-- German, English and Polish reference modules
-- Explicit user-controlled activation
-- Eight-stage validation workflow
-- Language-specific grammatical rules and counterexamples
-- Context-sensitive error detection
-- Technical terminology management
-- Semantic preservation through a Meaning Gate
-- Linguistic regression testing
-- Document integrity validation
-- Auditable correction and coverage reports
-- No additional language model required
-- No automatic modification of the skill
-
-## Supported Languages
-
-| Language | Code | Evaluation status |
-|----------|------|-------------------|
-| German | DE | Initial case study completed |
-| English | EN | Initial case study completed |
-| Polish | PL | Reference module available; further evaluation required |
-
-Mixed-language documents are supported through
-language-specific segment routing.
-
-## Architecture
-
-The skill separates content generation from linguistic
-quality assurance.
+The same language model performs content generation and
+linguistic validation. No second model is required by the
+workflow.
 
 ```mermaid
 flowchart TD
-    A[User Request] --> B[Hermes Agent]
-    B --> C[Primary Language Model]
-    C --> D[Generated Artifact]
-    D --> E[Explicit Skill Invocation]
-    F[Linguistic Reference Modules] --> E
-    G[Procedural Knowledge] --> E
-    H[Regression Rules] --> E
-    E --> I[Structured Linguistic Validation]
-    I --> J[Corrected Artifact]
-    I --> K[Quality Assurance Report]
+    A[Generated Document] --> B[Explicit Skill Invocation]
+    B --> C[Content Inventory]
+    C --> D[Structural and Lexical Validation]
+    E[Language Rules and References] --> D
+    D --> F[Rule and Meaning Gate]
+    F --> G[Controlled Corrections]
+    G --> H[Fresh Review]
+    H --> I[Regression and Integrity Checks]
+    I --> J[Corrected Document and QA Report]
 ```
 
-The primary language model remains responsible for both
-content generation and linguistic validation.
+The Meaning Gate instructs the agent to check that linguistic
+corrections do not change technical statements, numerical
+values, references or the intended meaning.
 
-The skill provides the procedural framework necessary
-to perform validation systematically.
+Original documents should remain unchanged. Corrections are
+saved as new versions.
 
-## Validation Pipeline
+## Initial results
 
-```mermaid
-flowchart TD
-    A[1. Content Inventory]
-    A --> B[2. Structural Validation]
-    B --> C[3. Lexical Validation]
-    C --> D[4. Rule and Meaning Gate]
-    D --> E[5. Controlled Corrections]
-    E --> F[6. Fresh Review]
-    F --> G[7. Regression and Integrity Tests]
-    G --> H[8. Final Delivery and QA Report]
-```
-
-### Meaning Gate
-
-Linguistic improvements must not unintentionally alter:
-
-- Technical statements
-- Factual information
-- Numerical values
-- Citations and references
-- Terminology
-- Modality and uncertainty
-- Document structure
-- Intended meaning
-
-The skill distinguishes grammatical errors from stylistic
-preferences and factual concerns.
-
-## Initial Case Study: Qwen4-35B-A3B
-
-The initial evaluation involved two independently generated
-Agentic AI Masterclass presentations in German and English.
-
-Each presentation contained 23 slides, technical diagrams,
-scientific references and speaker notes.
-
-Two conventional self-correction iterations improved the
-presentations but failed to eliminate several persistent
-linguistic errors.
-
-The introduction of the Linguistic Quality Assurance Skill
-resulted in 31 documented corrections, including linguistic
-improvements and metadata adjustments.
-
-### Experimental Progression
+I tested the skill on German and English versions of an
+Agentic AI Masterclass presentation, each containing 23 slides,
+technical diagrams, scientific references and speaker notes.
 
 | Version | Method |
 |---------|--------|
-| V1 | Autonomous content generation |
-| V2 | First conventional self-correction |
-| V3 | Second conventional self-correction |
-| V4 | Skill-guided linguistic validation |
-| V5 | Targeted final refinement of the German presentation |
+| V1 | Initial generation |
+| V2 | First self-correction |
+| V3 | Second self-correction |
+| V4 | Skill-guided validation |
+| V5 | Targeted final refinement of the German version |
 
-### Selected Correction Examples
+The V4 correction report documented 29 linguistic changes
+and two metadata adjustments.
+
+Several linguistic issues had survived both previous
+self-correction attempts.
+
+### Selected examples
 
 | Before | After |
 |--------|-------|
@@ -159,283 +97,148 @@ improvements and metadata adjustments.
 | Erholung nach Fehlern | Wiederherstellung nach Fehlern |
 | Piloten | Pilotprojekte |
 
-Several of these errors had survived previous
-self-correction iterations.
+These examples include grammatical errors, terminology issues
+and stylistic improvements.
 
 No additional language model was used during the
-skill-guided validation.
+skill-guided correction.
 
-Read the full [Qwen4 Case Study](docs/CASE-STUDY-QWEN4.md).
+See the [full case study](docs/CASE-STUDY-QWEN4.md)
+for further details.
 
-## Local Inference Environment
+## Tested environment
 
 | Component | Configuration |
 |-----------|---------------|
-| Agent framework | Hermes Agent |
-| Language model | Qwen4-35B-A3B |
+| Agent | Hermes Agent |
+| Model | Qwen4-35B-A3B |
 | Quantization | UD-Q6_K |
-| Inference backend | llama.cpp / SYCL |
-| GPU | Intel Arc Pro B70 |
-| VRAM | 32 GB |
+| Backend | llama.cpp / SYCL |
+| GPU | Intel Arc Pro B70, 32 GB |
 | CPU | AMD Ryzen 9 7900 |
-| System RAM | 32 GB DDR5 |
-| Context window | 139,264 tokens |
+| RAM | 32 GB DDR5 |
+| Context | 139,264 tokens |
 | Speculative decoding | MTP |
 
-The skill is designed to be model-independent.
-Compatibility and effectiveness with other models
-remain subject to further evaluation.
+The skill itself is not tied to this hardware configuration.
+Its effectiveness with other models remains to be evaluated.
 
 ## Installation
 
-### 1. Clone the repository
+Clone the repository:
 
 ```bash
 git clone https://github.com/gregorchorobczyk-sudo/hermes-linguistic-quality-assurance.git
 ```
 
-### 2. Install the skill
+Copy the skill into the active skill directory of your
+Hermes Agent installation using the directory name
+`linguistic-quality-assurance`.
 
-Locate the active skill directory of your Hermes Agent
-installation.
+Keep `SKILL.md` and the `references/` directory together,
+preserving their relative paths.
 
-Install the repository's skill files under the canonical
-skill name:
+If an earlier version is installed, back it up outside
+the active skill directory before replacing it.
 
-```text
-linguistic-quality-assurance
-```
+Verify that Hermes recognizes the skill and that ordinary
+writing requests do not activate it automatically.
 
-Preserve the relative directory structure, particularly
-the `references/` directory.
-
-If an earlier version exists, back it up outside the
-active skill discovery directory before replacing it.
-
-The exact installation location depends on your
-Hermes Agent configuration.
-
-### 3. Verify activation behavior
-
-Confirm that Hermes recognizes the skill and that
-ordinary drafting, translation and proofreading
-requests do not activate it automatically.
-
-Where supported, configure manual-only skill routing.
-
-The skill's instructions define an explicit activation
-gate, but host-level enforcement must be verified
-on each installation.
+The installation path and activation behavior depend on
+your Hermes configuration.
 
 ## Usage
 
-The skill is intentionally designed for explicit
-invocation only.
+Explicitly ask Hermes to activate the skill.
 
-### English
+**English**
 
-```text
-Activate the Linguistic Quality Assurance Skill v3.0
-and apply it to the attached document.
-```
+> Activate the Linguistic Quality Assurance Skill v3.0 and
+> apply it to the attached document.
 
-### German
+**German**
 
-```text
-Aktiviere den Linguistic Quality Assurance Skill v3.0
-und wende ihn vollständig auf das Dokument an.
-```
+> Aktiviere den Linguistic Quality Assurance Skill v3.0 und
+> wende ihn vollständig auf das Dokument an.
 
-### Polish
+**Polish**
 
-```text
-Aktywuj Linguistic Quality Assurance Skill v3.0
-i zastosuj go do załączonego dokumentu.
-```
+> Aktywuj Linguistic Quality Assurance Skill v3.0 i zastosuj
+> go do załączonego dokumentu.
 
-### Advanced Example
+For document editing, I recommend explicitly requesting a
+new output version and a correction report.
+
+## Repository structure
 
 ```text
-Activate the Linguistic Quality Assurance Skill v3.0.
-
-Execute all eight validation stages.
-
-Preserve the original technical meaning, factual
-statements, citations and document structure.
-
-Do not use additional language models.
-
-Save the corrected artifact as a new version and
-provide a complete correction and validation report.
+SKILL.md       Main instructions and validation procedure
+references/    Language rules, terminology and regression patterns
+tests/         Test inputs, answer key and evaluation protocol
+docs/          Case study and release documentation
 ```
-
-## Repository Structure
-
-```text
-hermes-linguistic-quality-assurance/
-├── SKILL.md
-├── README.md
-├── LICENSE
-├── CHANGELOG.md
-├── CONTRIBUTING.md
-├── references/
-│   ├── universal.md
-│   ├── german.md
-│   ├── english.md
-│   ├── polish.md
-│   ├── terminology.md
-│   ├── workflow.md
-│   ├── validation.md
-│   ├── artifacts.md
-│   ├── error-library.md
-│   ├── regression-v3.md
-│   ├── resources.md
-│   └── legacy-v1.md
-├── tests/
-│   ├── protocol.md
-│   ├── inputs.md
-│   └── answer-key.md
-└── docs/
-    ├── CASE-STUDY-QWEN4.md
-    ├── RELEASE-NOTES.md
-    └── ORIGINAL-SHA256.txt
-```
-
-## Design Principles
-
-### Explicit Activation
-
-Linguistic validation is a separate, user-controlled
-quality assurance stage.
-
-The skill must not interfere with ordinary content
-generation or creative workflows.
-
-### Semantic Integrity
-
-Corrections must preserve the intended meaning and
-technical accuracy of the original artifact.
-
-### Non-Destructive Editing
-
-Original documents must remain unchanged.
-Corrected artifacts are saved as new versions.
-
-### Transparency
-
-The agent reports actual corrections, validation coverage,
-remaining issues and model or tool usage.
-
-### Maintainability
-
-Linguistic rules, terminology and validation procedures
-are stored in human-readable Markdown files.
-
-Proposed improvements require review rather than
-automatic modification of the skill.
-
-### Resource Efficiency
-
-The workflow does not require additional model weights
-or a second dedicated inference instance.
-
-Additional inference time and context consumption
-are still required for validation.
-
-## Evaluation and Research Roadmap
-
-A controlled comparison is planned:
-
-| Configuration | Status |
-|---------------|--------|
-| Qwen4 without Skill | Initial observations available |
-| Qwen4 with Skill | Initial case study completed |
-| Gemma 4 without Skill | Planned |
-| Gemma 4 with Skill | Planned |
-| Other local language models | Planned |
-
-Future evaluation metrics include:
-
-- Error detection precision and recall
-- F1 score
-- Newly introduced errors
-- Semantic preservation
-- Idiomatic language quality
-- Generalization to unseen documents
-- Token consumption
-- Inference time
-- Hardware resource requirements
-
-See the [Evaluation Protocol](tests/protocol.md).
-
-The test answer key must remain inaccessible to the
-model during evaluation.
 
 ## Limitations
 
-This project is experimental.
+This is an experimental skill, not a validated grammar engine.
 
-The initial case study is not a standardized scientific
-benchmark. The evaluation was sequential, and the skill
-incorporated error patterns observed during earlier
-correction iterations.
+The initial evaluation was sequential, and some of the
+previously observed errors were incorporated into the skill.
+The results therefore demonstrate improvements on the tested
+documents, not generalization to unseen content.
 
-Consequently, the current results demonstrate practical
-improvement but do not establish generalization to
-unseen documents.
+The fresh review stage uses the same model and does not
+constitute independent validation.
 
-The project does not claim that Qwen4 with this skill
-is universally superior to Gemma 4 or other specialized
-language models.
+German and English were evaluated in the initial case study.
+Polish reference modules are included but have not yet
+undergone an equivalent evaluation.
 
-The skill is not a substitute for professional linguistic
-review where accuracy is critical.
+A controlled comparison with Gemma 4 has not been performed.
+The current results do not establish that the skill can
+generally replace a specialized language model.
 
-Host-level activation behavior and cross-model
-compatibility require independent verification.
+The workflow avoids the need for a second model instance,
+but requires additional inference time and context.
 
-The original package checksums document the initial
-skill distribution. Public documentation may evolve
-independently of the tested validation logic.
+Explicit activation and non-destructive editing are
+instruction-level requirements. Their enforcement depends
+on the agent and its configuration.
+
+## Next steps
+
+The next experiment will compare:
+
+- Qwen4 without the skill
+- Qwen4 with the skill
+- Gemma 4 without the skill
+- Gemma 4 with the skill
+
+The comparison should use identical, previously unseen
+test inputs and comparable inference budgets.
+
+Relevant metrics include error detection precision and recall,
+newly introduced errors, semantic preservation and inference cost.
+
+See the [evaluation protocol](tests/protocol.md).
 
 ## Contributing
 
-Contributions are welcome, particularly in the areas of:
-
-- Language-specific grammatical rules
-- Context-sensitive counterexamples
-- Technical terminology
-- Independent evaluation datasets
-- Cross-model compatibility
-- Linguistic regression tests
-- Hermes Agent integration
-
-Please distinguish verified linguistic errors from
-stylistic preferences and provide contextual examples
-when proposing new rules.
+Feedback, independent test results, language-specific
+corrections and additional regression examples are welcome.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md).
 
-## Related Project
-
-[Hermes Agent by Nous Research](https://github.com/NousResearch/hermes-agent)
-
-This is an independent community project and is not
-officially affiliated with Nous Research or the Qwen team.
-
 ## Development
 
-This project was developed through iterative,
-AI-assisted experimentation and human-directed
-quality assessment.
+This project originated from my practical work with local
+language models and Hermes Agent. The skill and its documentation
+were developed with AI assistance through iterative testing
+and human-directed review.
+
+This is an independent community project and is not officially
+affiliated with Nous Research or the Qwen team.
 
 ## License
 
-Released under the [MIT License](LICENSE).
-
-## Final Thought
-
-> Before adding another model, it may be worth asking
-> whether the existing model needs more capability,
-> or simply a better procedure for applying the
-> capability it already has.
+[MIT License](LICENSE)
